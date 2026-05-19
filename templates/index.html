@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Stunting — Aufa's Predict</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_predict.css') }}">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+    <a href="/" class="nav-logo">
+        <span class="logo-mark">AP</span>
+        Aufa's <em>Predict</em>
+    </a>
+    <ul class="nav-links">
+        <li><a href="/#about">Tentang</a></li>
+        <li><a href="/#features">Fitur</a></li>
+        <li><a href="/#benefits">Keunggulan</a></li>
+    </ul>
+    <div class="nav-actions">
+        <a href="/predict" class="nav-btn nav-btn-active">📏 Stunting</a>
+        <a href="/predict-obesity" class="nav-btn nav-btn-ghost">⚖️ Obesitas</a>
+    </div>
+</nav>
+
+<div class="page-wrap">
+
+    <!-- PAGE HERO HEADER -->
+    <header class="page-hero page-hero--stunting">
+        <div class="ph-ring ph-ring-1"></div>
+        <div class="ph-ring ph-ring-2"></div>
+        <div class="ph-inner">
+            <div class="ph-breadcrumb">
+                <a href="/">Beranda</a>
+                <span>›</span>
+                <span>Prediksi Stunting</span>
+            </div>
+            <div class="ph-badge">
+                <span class="ph-dot"></span>
+                Berbasis Standar WHO 2006
+            </div>
+            <h1 class="ph-title">Deteksi <em>Stunting</em></h1>
+            <p class="ph-sub">Analisis status pertumbuhan balita usia 0–36 bulan berdasarkan tinggi badan dan usia secara cepat dan akurat.</p>
+            <div class="ph-stats">
+                <div class="ph-stat"><span class="ps-val">0–36</span><span class="ps-key">Bulan usia</span></div>
+                <div class="ph-sep"></div>
+                <div class="ph-stat"><span class="ps-val">3</span><span class="ps-key">Data input</span></div>
+                <div class="ph-sep"></div>
+                <div class="ph-stat"><span class="ps-val">4</span><span class="ps-key">Kategori hasil</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN GRID -->
+    <main class="predict-main">
+
+        <!-- FORM PANEL -->
+        <section class="form-panel">
+            <div class="fp-inner">
+                <div class="fp-head">
+                    <div class="fp-head-icon">📏</div>
+                    <div>
+                        <h2 class="fp-head-title">Data Balita</h2>
+                        <p class="fp-head-sub">Isi semua field dengan benar</p>
+                    </div>
+                </div>
+
+                <div class="info-banner">
+                    <span>💡</span>
+                    Isi data balita dengan benar untuk mendapatkan analisis stunting berdasarkan standar WHO.
+                </div>
+
+                <form action="/predict" method="post" class="pform">
+                    <div class="pform-row">
+                        <div class="pfield">
+                            <label class="pfield-label">
+                                <span class="label-icon">🗓️</span> Umur (bulan)
+                            </label>
+                            <input type="number" name="umur" placeholder="Contoh: 18" min="0" max="36" step="1" required>
+                            <span class="pfield-hint">Rentang: 0–36 bulan</span>
+                        </div>
+                        <div class="pfield">
+                            <label class="pfield-label">
+                                <span class="label-icon">👤</span> Jenis Kelamin
+                            </label>
+                            <select name="jenis_kelamin" required>
+                                <option value="">Pilih jenis kelamin</option>
+                                <option value="laki-laki">👦 Laki-laki</option>
+                                <option value="perempuan">👧 Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pfield">
+                        <label class="pfield-label">
+                            <span class="label-icon">📏</span> Tinggi Badan (cm)
+                        </label>
+                        <input type="number" name="tinggi" placeholder="Contoh: 82.5" min="45" max="100" step="0.1" required>
+                        <span class="pfield-hint">Rentang: 45–100 cm</span>
+                    </div>
+
+                    <button type="submit" class="psubmit">
+                        🔍 &nbsp;Analisis Stunting
+                        <span class="submit-arrow">→</span>
+                    </button>
+                </form>
+
+                <a href="/predict-obesity" class="switch-link">
+                    Ingin cek obesitas? <strong>Klik di sini →</strong>
+                </a>
+            </div>
+        </section>
+
+        <!-- RESULT PANEL -->
+        <section class="result-panel">
+
+            {% if prediction_text %}
+            <div class="result-filled">
+
+                {% if 'Tidak Stunting' in prediction_text or 'Normal' in prediction_text %}
+                <div class="result-hero rh-success">
+                    <div class="rh-glow"></div>
+                    <div class="rh-icon-wrap">✅</div>
+                    <div class="rh-tag">Tidak Stunting</div>
+                    <h2 class="rh-title">{{ prediction_text }}</h2>
+                </div>
+                <div class="result-msg rms-success">
+                    <div class="rmsg-icon">🎉</div>
+                    <div>
+                        <strong>Pertumbuhan Normal</strong>
+                        <p>Pertumbuhan balita <b>normal</b> sesuai standar WHO. Lanjutkan pola makan bergizi dan perawatan yang baik!</p>
+                    </div>
+                </div>
+
+                {% elif 'Stunting Ringan' in prediction_text %}
+                <div class="result-hero rh-warning">
+                    <div class="rh-glow"></div>
+                    <div class="rh-icon-wrap">⚠️</div>
+                    <div class="rh-tag">Perlu Perhatian</div>
+                    <h2 class="rh-title">{{ prediction_text }}</h2>
+                </div>
+                <div class="result-msg rms-warning">
+                    <div class="rmsg-icon">🚨</div>
+                    <div>
+                        <strong>Stunting Ringan Terdeteksi</strong>
+                        <p>Tingkatkan asupan protein, sayur, dan buah. Segera konsultasi ke dokter anak atau ahli gizi terdekat.</p>
+                    </div>
+                </div>
+
+                {% elif 'Stunting Sedang' in prediction_text %}
+                <div class="result-hero rh-warning">
+                    <div class="rh-glow"></div>
+                    <div class="rh-icon-wrap">⚠️</div>
+                    <div class="rh-tag">Perlu Intervensi</div>
+                    <h2 class="rh-title">{{ prediction_text }}</h2>
+                </div>
+                <div class="result-msg rms-warning">
+                    <div class="rmsg-icon">🚨</div>
+                    <div>
+                        <strong>Stunting Sedang Terdeteksi</strong>
+                        <p>Perlu intervensi gizi intensif dan pemeriksaan medis segera ke dokter anak atau puskesmas.</p>
+                    </div>
+                </div>
+
+                {% elif 'Stunting Berat' in prediction_text %}
+                <div class="result-hero rh-danger">
+                    <div class="rh-glow"></div>
+                    <div class="rh-icon-wrap">❌</div>
+                    <div class="rh-tag">Darurat Gizi</div>
+                    <h2 class="rh-title">{{ prediction_text }}</h2>
+                </div>
+                <div class="result-msg rms-danger">
+                    <div class="rmsg-icon">🚨</div>
+                    <div>
+                        <strong>Stunting Berat — Segera Bertindak</strong>
+                        <p>Segera bawa ke dokter anak atau puskesmas terdekat untuk penanganan khusus dan program gizi intensif.</p>
+                    </div>
+                </div>
+
+                {% else %}
+                <div class="result-hero rh-warning">
+                    <div class="rh-glow"></div>
+                    <div class="rh-icon-wrap">⚠️</div>
+                    <div class="rh-tag">Perlu Perhatian</div>
+                    <h2 class="rh-title">{{ prediction_text }}</h2>
+                </div>
+                <div class="result-msg rms-warning">
+                    <div class="rmsg-icon">💬</div>
+                    <div>
+                        <strong>Konsultasikan ke Dokter</strong>
+                        <p>Segera konsultasikan dengan dokter anak untuk penanganan yang tepat.</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="result-actions">
+                    <a href="/predict" class="ra-reset">↩ Cek Ulang</a>
+                    <a href="/predict-obesity" class="ra-switch">⚖️ Cek Obesitas</a>
+                </div>
+
+            </div>
+
+            {% else %}
+            <div class="result-empty">
+                <div class="re-icon-wrap">📋</div>
+                <h3>Hasil Analisis</h3>
+                <p>Isi form di samping dan klik <strong>Analisis Stunting</strong> untuk melihat hasil prediksi.</p>
+                <div class="re-steps">
+                    <div class="re-step">
+                        <div class="re-num">1</div>
+                        <div class="re-text"><strong>Masukkan umur balita</strong><span>0 hingga 36 bulan</span></div>
+                    </div>
+                    <div class="re-step">
+                        <div class="re-num">2</div>
+                        <div class="re-text"><strong>Pilih jenis kelamin</strong><span>Laki-laki atau perempuan</span></div>
+                    </div>
+                    <div class="re-step">
+                        <div class="re-num">3</div>
+                        <div class="re-text"><strong>Masukkan tinggi badan</strong><span>Dalam satuan cm</span></div>
+                    </div>
+                    <div class="re-step">
+                        <div class="re-num">4</div>
+                        <div class="re-text"><strong>Klik tombol analisis</strong><span>Hasil instan &lt;1 detik</span></div>
+                    </div>
+                </div>
+                <div class="re-who">🏥 Menggunakan standar WHO 2006</div>
+            </div>
+            {% endif %}
+
+        </section>
+    </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">Aufa's <span>Predict</span></div>
+            <p class="footer-tagline">Deteksi Dini · Tumbuh Optimal · Masa Depan Sehat</p>
+        </div>
+        <div class="footer-links">
+            <a href="/">Beranda</a>
+            <a href="/predict">Cek Stunting</a>
+            <a href="/predict-obesity">Cek Obesitas</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 Aufa's Predict · Dibuat dengan ❤️ untuk kesehatan anak Indonesia</p>
+    </div>
+</footer>
+
+<script>
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
+</script>
+</body>
+</html>

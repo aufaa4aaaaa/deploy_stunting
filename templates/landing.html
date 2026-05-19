@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aufa's Predict — Deteksi Kesehatan Tumbuh Kembang Anak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+    <a href="/" class="nav-logo">
+        <span class="logo-mark">AP</span>
+        Aufa's <em>Predict</em>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#features">Fitur</a></li>
+        <li><a href="#benefits">Keunggulan</a></li>
+    </ul>
+    <div class="nav-actions">
+        <a href="/predict" class="nav-btn nav-btn-ghost">📏 Stunting</a>
+        <a href="/predict-obesity" class="nav-btn nav-btn-fill">⚖️ Obesitas</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-grid-bg"></div>
+    <div class="deco-ring deco-ring-1"></div>
+    <div class="deco-ring deco-ring-2"></div>
+
+    <div class="hero-inner">
+
+        <!-- LEFT: copy -->
+        <div class="hero-copy">
+            <div class="hero-pill anim-1">
+                <span class="pill-dot"></span>
+                Berbasis Standar WHO 2006
+            </div>
+
+            <h1 class="hero-heading anim-2">
+                Pantau<br>
+                <span class="heading-italic">Tumbuh Kembang</span><br>
+                Anak <span class="heading-underline">Lebih Cerdas</span>
+            </h1>
+
+            <p class="hero-desc anim-3">
+                Deteksi dini risiko <strong>stunting</strong> dan <strong>obesitas</strong> pada anak secara akurat. Bantu buah hati Anda tumbuh optimal dengan teknologi prediksi berbasis data.
+            </p>
+
+            <!-- TWO CTAs -->
+            <div class="hero-ctas anim-4">
+                <a href="/predict" class="cta-card cta-stunting">
+                    <div class="cta-icon-wrap">📏</div>
+                    <div class="cta-text">
+                        <strong>Cek Stunting</strong>
+                        <span>Usia 0–36 bulan</span>
+                    </div>
+                    <div class="cta-arrow">→</div>
+                </a>
+                <a href="/predict-obesity" class="cta-card cta-obesity">
+                    <div class="cta-icon-wrap">⚖️</div>
+                    <div class="cta-text">
+                        <strong>Cek Obesitas</strong>
+                        <span>Semua rentang usia</span>
+                    </div>
+                    <div class="cta-arrow">→</div>
+                </a>
+            </div>
+
+            <a href="#about" class="hero-scroll-link anim-5">
+                Pelajari lebih lanjut
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+
+            <!-- STATS -->
+            <div class="hero-stats anim-5">
+                <div class="stat"><span class="stat-val">0–36</span><span class="stat-key">Bulan usia</span></div>
+                <div class="stat-sep"></div>
+                <div class="stat"><span class="stat-val">WHO</span><span class="stat-key">Standar global</span></div>
+                <div class="stat-sep"></div>
+                <div class="stat"><span class="stat-val">2</span><span class="stat-key">Jenis prediksi</span></div>
+                <div class="stat-sep"></div>
+                <div class="stat"><span class="stat-val">&lt;1s</span><span class="stat-key">Analisis instan</span></div>
+            </div>
+        </div>
+
+        <!-- RIGHT: dashboard mock -->
+        <div class="hero-visual anim-right">
+            <div class="dash-card">
+                <div class="dash-header">
+                    <div class="dash-htitle">
+                        <div class="dash-dot"></div>
+                        Hasil Analisis
+                    </div>
+                    <div class="dash-live">Live</div>
+                </div>
+
+                <div class="dash-child">
+                    <div class="dash-avatar">👶</div>
+                    <div class="dash-childinfo">
+                        <div class="dash-name">Balita Anda</div>
+                        <div class="dash-meta">18 bulan · Laki-laki</div>
+                    </div>
+                    <div class="dash-norm-tag">Normal</div>
+                </div>
+
+                <div class="dash-chips">
+                    <div class="chip"><span class="chip-v">82 cm</span><span class="chip-k">Tinggi</span></div>
+                    <div class="chip"><span class="chip-v">+0.8</span><span class="chip-k">Z-Score</span></div>
+                    <div class="chip"><span class="chip-v">18 bln</span><span class="chip-k">Usia</span></div>
+                </div>
+
+                <div class="dash-meter-section">
+                    <div class="dash-meter-label">
+                        <span>Tinggi / Umur (HAZ)</span>
+                        <strong>85%</strong>
+                    </div>
+                    <div class="dash-bar">
+                        <div class="dash-fill" data-w="85"></div>
+                    </div>
+                </div>
+
+                <div class="dash-result">
+                    <div class="dr-icon">✅</div>
+                    <div class="dr-body">
+                        <div class="dr-title">Tidak Stunting</div>
+                        <div class="dr-sub">Pertumbuhan sesuai standar WHO</div>
+                    </div>
+                </div>
+
+                <div class="dash-tabs">
+                    <div class="dtab active">Stunting</div>
+                    <div class="dtab">Obesitas</div>
+                    <div class="dtab">Riwayat</div>
+                </div>
+            </div>
+
+            <div class="fbadge fbadge-tl">
+                <span class="fb-emoji">🏥</span>
+                <div><div class="fb-v">WHO 2006</div><div class="fb-k">Standar Resmi</div></div>
+            </div>
+            <div class="fbadge fbadge-br">
+                <span class="fb-emoji">⚡</span>
+                <div><div class="fb-v">&lt; 1 detik</div><div class="fb-k">Analisis Instan</div></div>
+            </div>
+            <div class="fbadge fbadge-ml">
+                <span class="fb-emoji">🎯</span>
+                <div><div class="fb-v">Akurat</div><div class="fb-k">ML-based</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="section-label reveal">📖 Tentang Platform</div>
+    <h2 class="section-heading reveal">Kenapa Deteksi Dini <em>Itu Penting?</em></h2>
+    <p class="section-sub reveal">Stunting dan obesitas pada anak berdampak jangka panjang. Aufa's Predict hadir untuk membantu deteksi lebih awal, lebih mudah, dan lebih akurat.</p>
+
+    <div class="about-cards">
+        <div class="acard reveal reveal-d1">
+            <div class="acard-num">01</div>
+            <div class="acard-icon">⚡</div>
+            <h3>Intervensi Lebih Awal</h3>
+            <p>Mendeteksi tanda-tanda stunting sedini mungkin memungkinkan penanganan sebelum kondisi semakin parah dan berdampak permanen.</p>
+        </div>
+        <div class="acard reveal reveal-d2">
+            <div class="acard-num">02</div>
+            <div class="acard-icon">🤖</div>
+            <h3>Prediksi Berbasis Data</h3>
+            <p>Sistem kami menggunakan algoritma machine learning yang dilatih dengan data pertumbuhan anak sesuai standar WHO 2006.</p>
+        </div>
+        <div class="acard reveal reveal-d3">
+            <div class="acard-num">03</div>
+            <div class="acard-icon">👨‍👩‍👧</div>
+            <h3>Untuk Semua Kalangan</h3>
+            <p>Dirancang mudah digunakan oleh orang tua, kader posyandu, maupun tenaga kesehatan profesional tanpa keahlian khusus.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+    <div class="feat-inner">
+        <div class="feat-head">
+            <div class="section-label reveal">🧩 Fitur Platform</div>
+            <h2 class="section-heading reveal">Dua Alat Prediksi <em>Kesehatan Anak</em></h2>
+            <p class="section-sub reveal">Pilih fitur sesuai kebutuhan. Kedua fitur tersedia sekarang dan gratis.</p>
+        </div>
+        <div class="feat-grid">
+            <div class="fcard reveal reveal-d1">
+                <div class="fcard-top">
+                    <div class="fcard-tag">📏 Stunting</div>
+                    <div class="fcard-big-icon">📏</div>
+                </div>
+                <h3>Prediksi Stunting</h3>
+                <p>Deteksi risiko stunting pada balita usia 0–36 bulan berdasarkan tinggi badan dan usia dengan referensi standar WHO.</p>
+                <ul class="flist">
+                    <li>Analisis Z-Score Tinggi/Umur (HAZ)</li>
+                    <li>4 Kategori: Normal, Ringan, Sedang, Berat</li>
+                    <li>Rekomendasi tindak lanjut otomatis</li>
+                    <li>Mendukung laki-laki &amp; perempuan</li>
+                </ul>
+                <div class="fcard-foot">
+                    <span class="fcard-age">Usia 0–36 bulan</span>
+                    <a href="/predict" class="fcard-cta">Mulai Analisis →</a>
+                </div>
+            </div>
+            <div class="fcard fcard-b reveal reveal-d2">
+                <div class="fcard-top">
+                    <div class="fcard-tag fcard-tag-b">⚖️ Obesitas</div>
+                    <div class="fcard-big-icon">⚖️</div>
+                </div>
+                <h3>Prediksi Obesitas</h3>
+                <p>Pantau berat badan ideal berdasarkan usia dan tinggi badan untuk mencegah risiko obesitas sejak dini.</p>
+                <ul class="flist">
+                    <li>Analisis Indeks Massa Tubuh (IMT)</li>
+                    <li>4 Kategori: Kurus, Normal, Gemuk, Obesitas</li>
+                    <li>Cocok untuk semua rentang usia</li>
+                    <li>Saran nutrisi berbasis hasil prediksi</li>
+                </ul>
+                <div class="fcard-foot">
+                    <span class="fcard-age">Semua rentang usia</span>
+                    <a href="/predict-obesity" class="fcard-cta fcard-cta-b">Mulai Analisis →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+    <div class="section-label reveal" style="text-align:center">✨ Keunggulan</div>
+    <h2 class="section-heading reveal" style="text-align:center">Mengapa Memilih <em>Aufa's Predict?</em></h2>
+    <p class="section-sub reveal" style="text-align:center;margin:0 auto 3.5rem">Platform yang dirancang dengan fokus pada kemudahan, akurasi, dan manfaat nyata bagi kesehatan anak Indonesia.</p>
+
+    <div class="bento">
+        <div class="bento-card bento-tall reveal reveal-d1">
+            <div class="bc-num">01</div>
+            <div class="bc-icon">⚡</div>
+            <h3>Cepat &amp; Instan</h3>
+            <p>Hasil analisis diperoleh dalam hitungan detik. Tidak perlu menunggu lama untuk mengetahui status gizi anak Anda.</p>
+        </div>
+        <div class="bento-card reveal reveal-d2">
+            <div class="bc-num">02</div>
+            <div class="bc-icon">🎯</div>
+            <h3>Akurat &amp; Terpercaya</h3>
+            <p>Menggunakan standar pertumbuhan WHO yang diakui secara internasional.</p>
+        </div>
+        <div class="bento-card reveal reveal-d3">
+            <div class="bc-num">03</div>
+            <div class="bc-icon">📱</div>
+            <h3>Mudah Digunakan</h3>
+            <p>Antarmuka intuitif, bisa diakses dari perangkat apa pun tanpa keahlian khusus.</p>
+        </div>
+        <div class="bento-card bento-wide reveal reveal-d4">
+            <div class="bc-num">04</div>
+            <div class="bc-icon">💡</div>
+            <h3>Informatif &amp; Edukatif</h3>
+            <p>Setiap hasil dilengkapi penjelasan dan rekomendasi tindak lanjut yang jelas dan mudah dipahami oleh semua kalangan.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+    <div class="ctas-inner">
+        <div class="ctas-copy reveal">
+            <h2>Siap Memantau <em>Tumbuh Kembang Anak?</em></h2>
+            <p>Gratis, cepat, dan akurat. Mulai prediksi sekarang.</p>
+        </div>
+        <div class="ctas-btns reveal reveal-d2">
+            <a href="/predict" class="sb sb-light">📏 Cek Stunting</a>
+            <a href="/predict-obesity" class="sb sb-outline">⚖️ Cek Obesitas</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">Aufa's <span>Predict</span></div>
+            <p class="footer-tagline">Deteksi Dini · Tumbuh Optimal · Masa Depan Sehat</p>
+        </div>
+        <div class="footer-links">
+            <a href="#about">Tentang</a>
+            <a href="#features">Fitur</a>
+            <a href="#benefits">Keunggulan</a>
+            <a href="/predict">Cek Stunting</a>
+            <a href="/predict-obesity">Cek Obesitas</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 Aufa's Predict · Dibuat dengan ❤️ untuk kesehatan anak Indonesia</p>
+    </div>
+</footer>
+
+<script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Nav scroll
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
+
+    // Animate meter bar
+    setTimeout(() => {
+        document.querySelectorAll('.dash-fill[data-w]').forEach(el => {
+            el.style.width = el.dataset.w + '%';
+        });
+    }, 900);
+
+    // Tab interaction
+    document.querySelectorAll('.dtab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.dtab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>
